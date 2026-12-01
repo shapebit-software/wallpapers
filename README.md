@@ -82,6 +82,22 @@ write it. Four Seasons':
     ]
   }
   ```
+- `layers`: pictures with transparency, PNGs, drawn over the state shown,
+  in order, while the wallpaper changes, each shown while its `when` fits:
+  one that moves along a `path` of `[x, y]` points by the sun, its start at
+  sunrise and its end at sunset, `size` its width as a share of the
+  screen's, stepping each `every` minutes and gliding over `glide` seconds;
+  one that fades by the sun's height, none at the first and all at the
+  second; or one that fills the screen, such as land in front of the sun:
+
+  ```json
+  "layers": [
+    { "image": "sun.png", "when": { "time": "day" }, "size": 0.08, "every": 15, "glide": 4,
+      "move": { "by": "sun", "path": [[0.1, 0.75], [0.5, 0.2], [0.9, 0.75]] } },
+    { "image": "stars.png", "fade": { "sun": [-2, -12] } },
+    { "image": "hills.png" }
+  ]
+  ```
 - `focus`: the point kept in view when the pictures are cropped to the
   screen, `[x, y]` from 0 to 1.
 
