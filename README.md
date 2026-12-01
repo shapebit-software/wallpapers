@@ -1,43 +1,85 @@
 # ShapeBit wallpapers
 
-The wallpapers of [ShapeBit OS](https://github.com/shapebit-software/os): the
-original pictures, as PNGs. The OS includes this repository as a Git
-submodule at `packages/wallpaper/backgrounds`, and its build installs each
-picture as a high-quality JPEG (`packages/wallpaper/pictures/build.py` there).
+The wallpapers of [ShapeBit OS](https://github.com/shapebit-software/os), the
+originals. The OS includes this repository as a Git submodule at
+`packages/wallpaper/backgrounds`; its build checks every wallpaper, installs
+each picture as a high-quality JPEG with a small preview, and stops with a
+message at a mistake (`packages/wallpaper/pictures/build.py` there).
 
-## Layout
+## Two kinds
 
-- A picture at the top level is one wallpaper, named by its file name:
+- **A picture** is one wallpaper: a PNG or JPEG at the top level, named in
+  lowercase words joined by hyphens. Its title is its name's words:
   `pebbles.png` is "Pebbles".
-- A folder is one adaptive wallpaper, named by the folder: `four-seasons/` is
-  "Four Seasons". Its pictures' file names say when and where each shows.
+- **An adaptive wallpaper** is a folder with a `wallpaper.json` and its
+  pictures, each a state. The OS shows the state that fits the season, the
+  time of day, and the place where the computer is, by its time zone, and
+  fades to the next as they change. A folder without a `wallpaper.json` is a
+  mistake.
 
-File names are lowercase words joined by hyphens. In an adaptive wallpaper,
-each word is one of these, in any order:
+## wallpaper.json
 
-| Kind | Words |
-| --- | --- |
-| Season | `spring` `summer` `autumn` `winter` |
-| Continent | `africa` `asia` `australia` `europe` `north-america` `south-america`, and `antarctica` |
-| Area | `north`, `desert`, `tropics`: where the landscape is not its continent's |
-| Time of day | `day` `night` |
+The [schema](https://github.com/shapebit-software/os/blob/main/packages/wallpaper/pictures/wallpaper-1.schema.json)
+describes it; with its `$schema`, an editor checks a manifest while you
+write it. Four Seasons':
 
-For example `four-seasons/europe-winter-night.png`. The OS shows the picture
-that fits the season, the time of day, and the place where the computer is,
-by its time zone; how it picks is in the OS's
-`packages/wallpaper/Wallpaper/adaptive.js`. Four Seasons has every season by
-day and by night for each continent and area: 72 pictures.
+```json
+{
+  "$schema": "https://raw.githubusercontent.com/shapebit-software/os/main/packages/wallpaper/pictures/wallpaper-1.schema.json",
+  "version": 1,
+  "title": "Four Seasons",
+  "authors": ["Marcin Syngajewski"],
+  "states": { "pattern": "{place}-{season}-{time}.png", "complete": true },
+  "transitions": {
+    "default": { "style": "crossfade", "seconds": 60 },
+    "chosen": { "style": "crossfade", "seconds": 0.4 }
+  }
+}
+```
 
-## Changing a picture
+- `states` is a **pattern**, the pictures named by their conditions, or a
+  **list** of states, each `{ "id", "image", "when" }`:
 
-1. Add or replace it here, with a name as above, and commit.
-2. In the OS repository, update the submodule to that commit
-   (`git -C packages/wallpaper/backgrounds pull`, then commit the change).
-   The OS's tests check the names and that Four Seasons is complete.
+  ```json
+  "states": [
+    { "image": "meadow-morning.png", "when": { "sun": 10 } },
+    { "image": "meadow-noon.png", "when": { "sun": 50 } },
+    { "image": "meadow-night.png", "when": { "time": "night" } }
+  ]
+  ```
+
+  With `complete`, every combination of a pattern's words must be there,
+  but Antarctica.
+- `when`, the conditions, any of:
+
+  | Condition | Values |
+  | --- | --- |
+  | `season` | `spring` `summer` `autumn` `winter` |
+  | `time` | `day` `night` |
+  | `continent` | `africa` `antarctica` `asia` `australia` `europe` `north-america` `south-america` |
+  | `area` | `north` (Nordic countries, Greenland, Canada, Alaska, Siberia, Mongolia), `desert` (North Africa, the Middle East, Central Asia), `tropics` (Southeast Asia, India, Central America, the Caribbean, the Amazon, tropical Africa, the Pacific islands) |
+  | `sun` | The sun's height in degrees: of the states with one, the nearest to the real sun's shows |
+  | `clock` | From and to by the local clock, such as `["06:00", "09:00"]` |
+
+  A pattern's placeholders are `{season}`, `{time}`, `{continent}`,
+  `{area}`, and `{place}`, a continent or an area. The season comes first,
+  then the time of day, then the area, then the continent; a state without
+  a condition fits any.
+- `transitions`: how the next state fades in: `default`, as the light and
+  the seasons change, and `chosen`, when the person chooses the wallpaper.
+- `focus`: the point kept in view when the pictures are cropped to the
+  screen, `[x, y]` from 0 to 1.
 
 Pictures are 3840 × 2160 PNGs.
 
+## Changing a wallpaper
+
+1. Add or change it here, and commit.
+2. In the OS repository, update the submodule to that commit
+   (`git -C packages/wallpaper/backgrounds pull`), and commit that. The OS's
+   build and tests check the wallpapers.
+
 ## License
 
-The pictures are licensed under
-[CC BY-SA 4.0](LICENSES/CC-BY-SA-4.0.txt) ([REUSE.toml](REUSE.toml)).
+Everything in this repository is licensed under
+[CC BY-SA 4.0](LICENSE).

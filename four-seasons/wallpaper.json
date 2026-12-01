@@ -1,0 +1,14 @@
+{
+  "$schema": "https://raw.githubusercontent.com/shapebit-software/os/main/packages/wallpaper/pictures/wallpaper-1.schema.json",
+  "version": 1,
+  "title": "Four Seasons",
+  "authors": ["Marcin Syngajewski"],
+  "states": {
+    "pattern": "{place}-{season}-{time}.png",
+    "complete": true
+  },
+  "transitions": {
+    "default": { "style": "crossfade", "seconds": 60 },
+    "chosen": { "style": "crossfade", "seconds": 0.4 }
+  }
+}
