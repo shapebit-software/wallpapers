@@ -65,8 +65,23 @@ write it. Four Seasons':
   `{area}`, and `{place}`, a continent or an area. The season comes first,
   then the time of day, then the area, then the continent; a state without
   a condition fits any.
-- `transitions`: how the next state fades in: `default`, as the light and
-  the seasons change, and `chosen`, when the person chooses the wallpaper.
+- `transitions`: how the next state comes in: `default`, as the light and
+  the seasons change; `chosen`, when the person chooses the wallpaper; each
+  a `style` and `seconds`. The styles: `crossfade` fades it in, `dissolve` in
+  grains, `wipe` from the bottom up, and `blur` blurs the one before away.
+  `between` sets one change apart, the first whose `from` and `to`
+  conditions the two states have, with a style of its own or a clip, a WebM
+  (VP9 or AV1) in the folder, played once, ending as the next state begins:
+
+  ```json
+  "transitions": {
+    "default": { "style": "dissolve", "seconds": 60 },
+    "chosen": { "style": "crossfade", "seconds": 0.4 },
+    "between": [
+      { "from": { "time": "day" }, "to": { "time": "night" }, "video": "sunset.webm" }
+    ]
+  }
+  ```
 - `focus`: the point kept in view when the pictures are cropped to the
   screen, `[x, y]` from 0 to 1.
 
