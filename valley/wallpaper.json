@@ -1,0 +1,104 @@
+{
+  "$schema": "https://raw.githubusercontent.com/shapebit-software/os/main/packages/wallpaper/manifest/wallpaper-1.schema.json",
+  "version": 1,
+  "title": "Valley",
+  "states": [
+    {
+      "id": "night",
+      "image": "night.jpg",
+      "when": {
+        "sun": -18
+      }
+    },
+    {
+      "id": "twilight",
+      "image": "twilight.jpg",
+      "when": {
+        "sun": -4
+      }
+    },
+    {
+      "id": "low-sun",
+      "image": "low.jpg",
+      "when": {
+        "sun": 6
+      }
+    },
+    {
+      "id": "high-sun",
+      "image": "high.jpg",
+      "when": {
+        "sun": 35
+      }
+    }
+  ],
+  "transitions": {
+    "default": {
+      "style": "dissolve",
+      "seconds": 120
+    },
+    "chosen": {
+      "style": "crossfade",
+      "seconds": 0.4
+    },
+    "between": [
+      {
+        "from": {
+          "sun": 6
+        },
+        "to": {
+          "sun": -4
+        },
+        "video": "sunset.webm"
+      }
+    ]
+  },
+  "layers": [
+    {
+      "image": "sun.png",
+      "when": {
+        "time": "day"
+      },
+      "size": 0.07,
+      "every": 10,
+      "glide": 8,
+      "move": {
+        "by": "sun",
+        "path": [
+          [
+            0.06,
+            0.8
+          ],
+          [
+            0.28,
+            0.36
+          ],
+          [
+            0.5,
+            0.2
+          ],
+          [
+            0.72,
+            0.36
+          ],
+          [
+            0.94,
+            0.8
+          ]
+        ]
+      }
+    },
+    {
+      "image": "stars.png",
+      "fade": {
+        "sun": [
+          -4,
+          -14
+        ]
+      }
+    },
+    {
+      "image": "hills.png"
+    }
+  ]
+}
