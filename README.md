@@ -38,7 +38,12 @@ write it. Four Seasons':
 ```
 
 - `states` is a **pattern**, the pictures named by their conditions, or a
-  **list** of states, each `{ "id", "image", "when" }`:
+  **list** of states, each `{ "id", "image", "when" }`, or a moving one, an
+  `animation`, an animated WebP, or a `video`, a WebM looping without sound,
+  with a `poster`, a still of it, which the build makes from its first frame
+  if it has none. It moves only on the wallpaper itself, and keeps still with
+  Reduce motion, while locked, behind a window in full screen, and on a
+  battery under 30%:
 
   ```json
   "states": [
